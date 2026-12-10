@@ -5,23 +5,23 @@ import numpy as np
 
 
 VARIABLE_METADATA = {
-    "rv": {"units": "1", "long_name": "water vapor mixing ratio", "standard_name": r'$r_v$'},
+    "rv": {"units": r"kg$\,$kg$^{-1}$", "long_name": "water vapor mixing ratio", "standard_name": r'$r_v$'},
     "th": {"units": "K", "long_name": "dry-air potential temperature", "standard_name": r'$\theta$'},
-    "u": {"units": r"m$\, $s$^{-1}$", "long_name": "zonal wind", "standard_name": r"$u$"},
-    "v": {"units": r"m$\, $s$^{-1}$", "long_name": "meridional wind", "standard_name": r"$v$"},
-    "w": {"units": r"m$\, $s$^{-1}$", "long_name": "vertical wind", "standard_name": r"$w$"},
-    "rhod": {"units": r"kg$\, $m$^{-3}$", "long_name": "dry-air density", "standard_name": r"$\rho_d$"},
-    "RH": {"units": "%", "long_name": "relative humidity", "standard_name": "RH"},
-    "rc": {"units": "1", "long_name": "cloud water mixing ratio", "standard_name": r'$r_c$'},
-    "rr": {"units": "1", "long_name": "rain water mixing ratio", "standard_name": r'$r_r$'},
-    "ri": {"units": "1", "long_name": "ice water mixing ratio", "standard_name": r'$r_i$'},
-    "r_i": {"units": "1", "long_name": "ice water mixing ratio", "standard_name": r'$r_i$'},
+    "u": {"units": r"m$\,$s$^{-1}$", "long_name": "zonal wind", "standard_name": r"$u$"},
+    "v": {"units": r"m$\,$s$^{-1}$", "long_name": "meridional wind", "standard_name": r"$v$"},
+    "w": {"units": r"m$\,$s$^{-1}$", "long_name": "vertical wind", "standard_name": r"$w$"},
+    "rhod": {"units": r"kg$\,$m$^{-3}$", "long_name": "dry-air density", "standard_name": r"$\rho_d$"},
+    "RH": {"units": "1", "long_name": "relative humidity", "standard_name": "RH"},
+    "rc": {"units": r"kg$\,$kg$^{-1}$", "long_name": "cloud water mixing ratio", "standard_name": r'$r_c$'},
+    "rr": {"units": r"kg$\,$kg$^{-1}$", "long_name": "rain water mixing ratio", "standard_name": r'$r_r$'},
+    "ri": {"units": r"kg$\,$kg$^{-1}$", "long_name": "ice water mixing ratio", "standard_name": r'$r_i$'},
+    "r_i": {"units": r"kg$\,$kg$^{-1}$", "long_name": "ice water mixing ratio", "standard_name": r'$r_i$'},
     "nc": {"units": r"kg$^{-1}$", "long_name": "cloud droplet number concentration", "standard_name": r'$n_c$'},
     "ni": {"units": r"kg$^{-1}$", "long_name": "ice crystals number concentration", "standard_name": r'$n_i$'},
     "nr": {"units": r"kg$^{-1}$", "long_name": "rain drop number concentration", "standard_name": r'$n_r$'},
-    "precip_rate": {"units": r"kg$\, $m$^{-2}$$\, $s$^{-1}$", "long_name": "precipitation rate", "standard_name": r'$P$'},
+    "precip_rate": {"units": r"kg$\,$m$^{-2}\,$s$^{-1}$", "long_name": "precipitation rate", "standard_name": r'$P$'},
     "sd_conc": {"units": "1", "long_name": "number of super-droplets per grid cell", "standard_name": r'$N_\mathrm{SD}$'},
-    "radiative_flux": {"units": r"$\text{W}\, \text{m}^{-2}$", "long_name": "net longwave radiative flux", "standard_name": r'$F_\mathrm{rad}$'},
+    "radiative_flux": {"units": r"W$\,$m$^{-2}$", "long_name": "net longwave radiative flux", "standard_name": r'$F_\mathrm{rad}$'},
 }
 
 MOMENT_GROUPS = {
@@ -42,7 +42,7 @@ def set_variable_metadata(ds):
                 if name.startswith(prefix) and name[len(prefix):].isdigit():
                     moment = int(name[len(prefix):])
                     metadata = {
-                        "units": "kg-1" if moment == 0 else "m" + str(moment) + " kg-1",
+                        "units": r"kg$^{-1}$" if moment == 0 else r"m$^{" + str(moment) + r"}\,$kg$^{-1}$",
                         "long_name": "moment " + str(moment) + " of wet radius for " + description,
                     }
                     break

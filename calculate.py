@@ -44,7 +44,7 @@ def calc_ra(ds):
     else:
         ra=np.nan
     dsn = ds.assign(ra=ra)
-    dsn.ra.attrs["units"] = "kg/kg"
+    dsn.ra.attrs["units"] = r"kg$\,$kg$^{-1}$"
     dsn.ra.attrs["standard_name"] = r'$r_a$'
     dsn.ra.attrs["long_name"] = "humidified aerosol mixing ratio"
     return dsn
@@ -58,7 +58,7 @@ def calc_rc(ds):
     else:
         rc=ds.rc
     dsn = ds.assign(rc=rc)
-    dsn.rc.attrs["units"] = "kg/kg"
+    dsn.rc.attrs["units"] = r"kg$\,$kg$^{-1}$"
     dsn.rc.attrs["standard_name"] = r'$r_c$'
     dsn.rc.attrs["long_name"] = "cloud water mixing ratio"
     return dsn
@@ -73,7 +73,7 @@ def calc_rr(ds):
     else:
         rr=ds.rr
     dsn = ds.assign(rr=rr)
-    dsn.rr.attrs["units"] = "kg/kg"
+    dsn.rr.attrs["units"] = r"kg$\,$kg$^{-1}$"
     dsn.rr.attrs["standard_name"] = r'$r_r$'
     dsn.rr.attrs["long_name"] = "rain water mixing ratio"
     return dsn
@@ -89,7 +89,7 @@ def calc_rl(ds):
     else:
         rl=ds.rr + ds.rc
     dsn = ds.assign(rl=rl)
-    dsn.rl.attrs["units"] = "kg/kg"
+    dsn.rl.attrs["units"] = r"kg$\,$kg$^{-1}$"
     dsn.rl.attrs["standard_name"] = r'$r_l$'
     dsn.rl.attrs["long_name"] = "liquid water mixing ratio"
     return dsn
@@ -104,7 +104,7 @@ def calc_rt(ds):
     else:
         rt=ds.rr + ds.rc + ds.rv
     dsn = ds.assign(rt=rt)
-    dsn.rt.attrs["units"] = "kg/kg"
+    dsn.rt.attrs["units"] = r"kg$\,$kg$^{-1}$"
     dsn.rt.attrs["standard_name"] = r'$r_t$'
     dsn.rt.attrs["long_name"] = "total water mixing ratio"
     return dsn
@@ -122,7 +122,7 @@ def calc_nt(ds):
         nt=ds.nc + ds.nr
         
     dsn = ds.assign(nt=nt)
-    dsn.nt.attrs["units"] = "1/kg"
+    dsn.nt.attrs["units"] = r"kg$^{-1}$"
     dsn.nt.attrs["standard_name"] = r'$n_t$'
     dsn.nt.attrs["long_name"] = "concentration of hydrometeors"
     return dsn
@@ -172,9 +172,9 @@ def calc_rain_r_mean(ds):
 # std dev of radius [m]
 def calc_all_r_sigma(ds):
     if ds.microphysics == "super-droplets" and "all_rw_mom1" in ds and "all_rw_mom2" in ds:
-        if "nr" not in ds:
-            ds = calc_nr(ds)
-        all_r_sigma=lambda x: np.sqrt(x.all_rw_mom2 / calc_nt(x) - np.power(x.all_rw_mom1 / calc_nt(x), 2))
+        if "nt" not in ds:
+            ds = calc_nt(ds)
+        all_r_sigma=lambda x: np.sqrt(x.all_rw_mom2 / x.nt - np.power(x.all_rw_mom1 / x.nt, 2))
     else:
         all_r_sigma=np.nan
     dsn = ds.assign(all_r_sigma=all_r_sigma)
@@ -194,7 +194,7 @@ def calc_cloud_r_sigma(ds):
     dsn = ds.assign(cloud_r_sigma=cloud_r_sigma)
     dsn.cloud_r_sigma.attrs["units"] = "m"
     dsn.cloud_r_sigma.attrs["standard_name"] = r'$\sigma (r)_c$'
-    dsn.cloud_r_sigma.attrs["long_name"] = "standard deviation of radius of hydrometeors"
+    dsn.cloud_r_sigma.attrs["long_name"] = "standard deviation of radius of cloud droplets"
     return dsn
     
 # std dev of radius [m]
@@ -208,17 +208,17 @@ def calc_rain_r_sigma(ds):
     dsn = ds.assign(rain_r_sigma=rain_r_sigma)
     dsn.rain_r_sigma.attrs["units"] = "m"
     dsn.rain_r_sigma.attrs["standard_name"] = r'$\sigma (r)_r$'
-    dsn.rain_r_sigma.attrs["long_name"] = "standard deviation of radius of hydrometeors"
+    dsn.rain_r_sigma.attrs["long_name"] = "standard deviation of radius of rain drops"
     return dsn
     
 # number concentration of aerosols [1/kg]
 def calc_na(ds):
-    if ds.microphysics == "super-droplets" and "aerosl_rw_mom0" in ds:
+    if ds.microphysics == "super-droplets" and "aerosol_rw_mom0" in ds:
         na=lambda x: x.aerosol_rw_mom0
     else:
         na=np.nan
     dsn = ds.assign(na=na)
-    dsn.na.attrs["units"] = "1/kg"
+    dsn.na.attrs["units"] = r"kg$^{-1}$"
     dsn.na.attrs["standard_name"] = r'$n_a$'
     dsn.na.attrs["long_name"] = "number concentration of aerosols"
     return dsn
@@ -232,7 +232,7 @@ def calc_nc(ds):
         else:
             nc=np.nan
         dsn = ds.assign(nc=nc)
-    dsn.nc.attrs["units"] = "1/kg"
+    dsn.nc.attrs["units"] = r"kg$^{-1}$"
     dsn.nc.attrs["standard_name"] = r'$n_c$'
     dsn.nc.attrs["long_name"] = "number concentration of cloud droplets"
     return dsn
@@ -246,7 +246,7 @@ def calc_nr(ds):
         else:
             nr=np.nan
         dsn = ds.assign(nr=nr)
-    dsn.nr.attrs["units"] = "1/kg"
+    dsn.nr.attrs["units"] = r"kg$^{-1}$"
     dsn.nr.attrs["standard_name"] = r'$n_r$'
     dsn.nr.attrs["long_name"] = "number concentration of rain drops"
     return dsn
@@ -260,7 +260,7 @@ def calc_ni(ds):
         else:
             ni=np.nan
         dsn = ds.assign(ni=ni)
-    dsn.ni.attrs["units"] = "1/kg"
+    dsn.ni.attrs["units"] = r"kg$^{-1}$"
     dsn.ni.attrs["standard_name"] = r'$n_i$'
     dsn.ni.attrs["long_name"] = "number concentration of ice crystals"
     return dsn
@@ -273,7 +273,7 @@ def calc_all_r_m6(ds):
     else:
         all_r_m6=np.nan
     dsn = ds.assign(all_r_m6=all_r_m6)
-    dsn.all_r_m6.attrs["units"] = "m$^6$/m$^3$"
+    dsn.all_r_m6.attrs["units"] = r"m$^{6}\,$m$^{-3}$"
     dsn.all_r_m6.attrs["standard_name"] = r'$r_6$'
     dsn.all_r_m6.attrs["long_name"] = "6th moment of hydrometeor radius per unit volume"
     return dsn    
@@ -324,7 +324,7 @@ def calc_dv(ds): # TODO: rewrite in a more consistent way
 
 def calc_precip_flux(ds):
     if ds.microphysics == "super-droplets":
-        return ds.assign(prflux=lambda x: x.precip_rate * 4./3. * np.pi * 1e3 / x.dv * L_evap)
+        dsn = ds.assign(prflux=lambda x: x.precip_rate * 4./3. * np.pi * 1e3 / x.dv * L_evap)
     elif ds.microphysics == "single-moment bulk":
         # in bulk micro, precip_rate is the difference between influx and outflux
         prflux = ds.precip_rate.copy()
@@ -333,34 +333,39 @@ def calc_precip_flux(ds):
         prflux = prflux.isel(z=slice(None, None, -1))   # reverse z
         prflux = prflux.cumsum(dim="z")                 # integrate downward
         prflux = prflux.isel(z=slice(None, None, -1))   # reverse z back
-        return ds.assign(prflux = prflux * -1 * ds.dk * L_evap)
+        dsn = ds.assign(prflux = prflux * -1 * ds.dk * L_evap)
+    else:
+        return ds
+    dsn.prflux.attrs["units"] = r"W$\,$m$^{-2}$"
+    dsn.prflux.attrs["long_name"] = "precipitation flux"
+    return dsn
 
 #liquid water path in columns [kg/m2]
 def calc_lwp(ds):
     if "rl" not in ds:
         ds = calc_rl(ds)
     lwp = (ds.rl * ds['rhod']).sum(["z"]) * ds.dz    
-    lwp.attrs["units"] = "kg/m$^2$"
+    lwp.attrs["units"] = r"kg$\,$m$^{-2}$"
     lwp.attrs["standard_name"] = "LWP"
     lwp.attrs["long_name"] = "liquid water path"
     return ds.assign(lwp = lwp)
     
-#liquid water path in columns [kg/m2]
+#cloud water path in columns [kg/m2]
 def calc_cwp(ds):
     if "rc" not in ds:
         ds = calc_rc(ds)
     cwp = (ds.rc * ds['rhod']).sum(["z"]) * ds.dz    
-    cwp.attrs["units"] = "kg/m$^2$"
+    cwp.attrs["units"] = r"kg$\,$m$^{-2}$"
     cwp.attrs["standard_name"] = "CWP"
     cwp.attrs["long_name"] = "cloud water path"
     return ds.assign(cwp = cwp)
     
-#liquid water path in columns [kg/m2]
+#rain water path in columns [kg/m2]
 def calc_rwp(ds):
     if "rr" not in ds:
         ds = calc_rr(ds)
     rwp = (ds.rr * ds['rhod']).sum(["z"]) * ds.dz    
-    rwp.attrs["units"] = "kg/m$^2$"
+    rwp.attrs["units"] = r"kg$\,$m$^{-2}$"
     rwp.attrs["standard_name"] = "RWP"
     rwp.attrs["long_name"] = "rain water path"
     return ds.assign(rwp = rwp)
@@ -395,7 +400,7 @@ def calc_RH(ds):
     if ds.microphysics == "super-droplets":
         ds.RH.attrs["units"] = "1"
         ds.RH.attrs["standard_name"] = r'$RH$'
-        ds.RH.attrs["long name"] = "relative humidity"
+        ds.RH.attrs["long_name"] = "relative humidity"
         return ds # in lgrngn microphysics RH is stored, calculated based on the RH_formula option
     else:
         # TODO: could use libcloud's functions, but for now we hardcode Tetens formulas
@@ -404,7 +409,7 @@ def calc_RH(ds):
         RH = ds.rv / rv_s_tet
         RH.attrs["units"] = "1"
         RH.attrs["standard_name"] = r'$RH$'
-        RH.attrs["long name"] = "relative humidity"
+        RH.attrs["long_name"] = "relative humidity"
         return ds.assign(RH = RH)
 
 # optical thickness = 3/2 LWP / (rho_l * r_e)
@@ -414,7 +419,7 @@ def calc_tau(ds, r_e=15e-6): # re is effective radius. TODO: in SDM (and in bulk
     tau = 3./2 * ds.lwp / r_e / 1e3 # LWP shuld be before convert_units, so in kg/m2
     tau.attrs["units"] = "1"
     tau.attrs["standard_name"] = r'$\tau$'
-    tau.attrs["long name"] = "optical thickness"
+    tau.attrs["long_name"] = "optical thickness"
     return ds.assign(tau = tau)
 
 def calc_albedo(ds):
@@ -423,5 +428,5 @@ def calc_albedo(ds):
     albedo = ds.tau / (13 + ds.tau) # Zhou et al. 2018, for stratocumulus
     albedo.attrs["units"] = "1"
     albedo.attrs["standard_name"] = r'albedo'
-    albedo.attrs["long name"] = "pseudo-albedo (Sc formula)"
+    albedo.attrs["long_name"] = "pseudo-albedo (Sc formula)"
     return ds.assign(albedo = albedo)
